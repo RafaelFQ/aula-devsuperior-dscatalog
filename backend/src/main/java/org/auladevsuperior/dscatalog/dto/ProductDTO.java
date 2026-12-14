@@ -1,5 +1,9 @@
 package org.auladevsuperior.dscatalog.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import org.auladevsuperior.dscatalog.entities.Category;
 import org.auladevsuperior.dscatalog.entities.Product;
 
@@ -11,10 +15,19 @@ import java.util.Set;
 public class ProductDTO {
 
    private Long id;
+
+   @Size(min = 5, max = 60, message = "Deve ter entre 5 e 60 caracteres")
+   @NotBlank(message = "Campo requerido")
    private String name;
+
+   @NotBlank(message = "Campo requerido")
    private String description;
+
+   @Positive(message = "Preço deve ser um valor positivo")
    private Double price;
    private String imgUrl;
+
+   @PastOrPresent(message = "Data do produto não pode ser futura")
    private Instant date;
 
    private List<CategoryDTO> categories = new ArrayList<>();

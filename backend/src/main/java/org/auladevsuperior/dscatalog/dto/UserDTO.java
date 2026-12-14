@@ -1,5 +1,7 @@
 package org.auladevsuperior.dscatalog.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import org.auladevsuperior.dscatalog.entities.User;
 
 import java.util.HashSet;
@@ -8,8 +10,12 @@ import java.util.Set;
 public class UserDTO {
 
    private Long id;
+
+   @NotBlank(message = "Campo Obrigatório")
    private String firstName;
    private String lastName;
+
+   @Email(message = "Favor digitar email válido")
    private String email;
 
    Set<RoleDTO> roles = new HashSet<>();
