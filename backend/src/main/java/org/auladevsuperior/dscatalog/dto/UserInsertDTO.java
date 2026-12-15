@@ -1,5 +1,8 @@
 package org.auladevsuperior.dscatalog.dto;
 
+import org.auladevsuperior.dscatalog.services.validation.UserInsertValid;
+
+@UserInsertValid
 public class UserInsertDTO extends UserDTO {
 
    private String password;
