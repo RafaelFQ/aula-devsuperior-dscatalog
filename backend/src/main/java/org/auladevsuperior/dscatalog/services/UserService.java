@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.auladevsuperior.dscatalog.dto.RoleDTO;
 import org.auladevsuperior.dscatalog.dto.UserDTO;
 import org.auladevsuperior.dscatalog.dto.UserInsertDTO;
+import org.auladevsuperior.dscatalog.dto.UserUpdateDTO;
 import org.auladevsuperior.dscatalog.entities.Role;
 import org.auladevsuperior.dscatalog.entities.User;
 import org.auladevsuperior.dscatalog.exception.DatabaseException;
@@ -56,7 +57,7 @@ public class UserService {
    }
 
    @Transactional
-   public UserDTO update(Long id, UserDTO dto) {
+   public UserDTO update(Long id, UserUpdateDTO dto) {
       try{
          User entity = repository.getReferenceById(id);
          copyDtoToEntity(dto, entity);
