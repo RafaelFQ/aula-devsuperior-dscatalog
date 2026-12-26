@@ -2,6 +2,7 @@ package org.auladevsuperior.dscatalog.controllers;
 
 import jakarta.validation.Valid;
 import org.auladevsuperior.dscatalog.dto.ProductDTO;
+import org.auladevsuperior.dscatalog.projections.ProductProjection;
 import org.auladevsuperior.dscatalog.services.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -21,8 +22,11 @@ public class ProductController {
    private ProductService service;
 
    @GetMapping
-   public ResponseEntity<Page<ProductDTO>>findAll(Pageable pageable){
-      Page<ProductDTO> list = service.findAllPaged(pageable);
+   public ResponseEntity<Page<ProductDTO>>findAll(
+         @RequestParam(value = "name", defaultValue = "") String name,
+         @RequestParam(value = "categoryId", defaultValue = "0")String categoryId,
+         Pageable pageable){
+      Page<ProductDTO> list = service.findAllPaged(name, categoryId, pageable);
       return ResponseEntity.ok().body(list);
    }
 
