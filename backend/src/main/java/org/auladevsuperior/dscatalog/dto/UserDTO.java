@@ -12,11 +12,11 @@ public class UserDTO {
 
    private Long id;
 
-   @NotBlank(message = "Campo Obrigatório")
+   @NotBlank(message = "Campo obrigatório")
    private String firstName;
    private String lastName;
 
-   @Email(message = "Favor digitar email válido")
+   @Email(message = "Favor entrar um email válido")
    private String email;
 
    Set<RoleDTO> roles = new HashSet<>();
