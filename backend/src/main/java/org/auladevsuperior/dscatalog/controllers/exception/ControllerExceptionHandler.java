@@ -2,6 +2,7 @@ package org.auladevsuperior.dscatalog.controllers.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.auladevsuperior.dscatalog.exception.DatabaseException;
+import org.auladevsuperior.dscatalog.exception.EmailException;
 import org.auladevsuperior.dscatalog.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -53,6 +54,18 @@ public class ControllerExceptionHandler {
          err.addError(f.getField(), f.getDefaultMessage());
       }
 
+      return ResponseEntity.status(status).body(err);
+   }
+
+   @ExceptionHandler(EmailException.class)
+   public ResponseEntity<StandardError> email(EmailException e, HttpServletRequest request){
+      HttpStatus status = HttpStatus.BAD_REQUEST;
+      StandardError err = new StandardError();
+      err.setTimestamp(Instant.now());
+      err.setStatus(status.value());
+      err.setError("Email Exception");
+      err.setMessage(e.getMessage());
+      err.setPath(request.getRequestURI());
       return ResponseEntity.status(status).body(err);
    }
 }
